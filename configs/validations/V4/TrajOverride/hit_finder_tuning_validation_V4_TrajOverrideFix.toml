@@ -1,0 +1,824 @@
+
+[global]
+project = "hit_finder_tuning_validation_V4_TrajOverrideFix"
+project_name = "ICARUS BNB $\\nu_\\mu$ + overlay" # toadd
+project_label = "Work in progress"
+file = "/exp/icarus/app/users/msotgia/analysis/twoDRecoStudies/trackValidations/outputs/hit_finder_validation_june18th_writer.root"
+outdir = "/exp/icarus/app/users/msotgia/analysis/twoDRecoStudies/hitTuning/plots/validationPlots/V4/TrajOverrideFix/1DPlots"
+fontsize = 18
+labelfontsize = 26
+dataset_path = '{analysis}/D{dataset}/{dataset}'
+
+
+# --------------------------------------------------------------------
+# =====================================================================
+# --------------------------------------------------------------------
+
+[analyses.Muons]
+# merge_on = "Evt"
+# filter = [
+#     {name = "filter_on", on = "trueEnergy", label = "True energy:GeV", min = 1.0}
+# ]
+filter = [
+    {name = "ratio", product = "energyCompletenessWithVisE", elements = ["energyMatch", "trueVisEnergyCollection"]},
+    {name = "ratio", product = "energyCompletenessAllMatchesWithVisE", elements = ["energyAllMatches", "trueVisEnergyCollection"]},
+    {name = "ratio", product = "ratioVisECollectionTrueE", elements = ["trueVisEnergyCollection", "trueEnergy"]},
+    {name = "ratio", product = "ratioVisEInduction1TrueE", elements = ["trueVisEnergyInduction1", "trueEnergy"]},
+    {name = "ratio", product = "ratioVisEInduction2TrueE", elements = ["trueVisEnergyInduction2", "trueEnergy"]},
+    {name = "ratio", product = "normalizedEndPointDistanceOnTruth", elements = ["recoTrueDiffEndpoint3d", "trueLength"]},
+    {name = "ratio", product = "normalizedEndPointDistanceOnReco", elements = ["recoTrueDiffEndpoint3d", "recoLength"]},
+    {name = "filter_on", on = "completeness", label = "Hit completeness", min = 0.4},
+    {name = "filter_on", on = "purity", label = "Hit purity", min = 0.4},
+]
+analysis_supplementaltext = "icaruscode_v10_06_00_06p03:feature/msotgia_add_mvicenzi_reco_stage1\nsbncode:feature/msotgia_hitTuning"
+
+# --------------------------------------------------------------------
+
+[analyses.Protons]
+merge_on = "Evt"
+# density = true
+# figsize = [5.0, 3.5]
+filter = [
+    {name = "ratio", product = "energyCompletenessWithVisE", elements = ["energyMatch", "trueVisEnergyCollection"]},
+    {name = "ratio", product = "energyCompletenessAllMatchesWithVisE", elements = ["energyAllMatches", "trueVisEnergyCollection"]},
+    {name = "ratio", product = "ratioVisECollectionTrueE", elements = ["trueVisEnergyCollection", "trueEnergy"]},
+    {name = "ratio", product = "ratioVisEInduction1TrueE", elements = ["trueVisEnergyInduction1", "trueEnergy"]},
+    {name = "ratio", product = "ratioVisEInduction2TrueE", elements = ["trueVisEnergyInduction2", "trueEnergy"]},
+    {name = "ratio", product = "normalizedEndPointDistanceOnTruth", elements = ["recoTrueDiffEndpoint3d", "trueLength"]},
+    {name = "ratio", product = "normalizedEndPointDistanceOnReco", elements = ["recoTrueDiffEndpoint3d", "recoLength"]},
+    {name = "filter_on", on = "completeness", label = "Hit completeness", min = 0.4},
+    {name = "filter_on", on = "purity", label = "Hit purity", min = 0.4},
+]
+analysis_supplementaltext = "icaruscode_v10_06_00_06p03:feature/msotgia_add_mvicenzi_reco_stage1\nsbncode:feature/msotgia_hitTuning"
+
+# --------------------------------------------------------------------
+
+[analyses.Pions]
+merge_on = "Evt"
+# density = true
+# figsize = [5.0, 3.5]
+filter = [
+    {name = "ratio", product = "energyCompletenessWithVisE", elements = ["energyMatch", "trueVisEnergyCollection"]},
+    {name = "ratio", product = "energyCompletenessAllMatchesWithVisE", elements = ["energyAllMatches", "trueVisEnergyCollection"]},
+    {name = "ratio", product = "ratioVisECollectionTrueE", elements = ["trueVisEnergyCollection", "trueEnergy"]},
+    {name = "ratio", product = "ratioVisEInduction1TrueE", elements = ["trueVisEnergyInduction1", "trueEnergy"]},
+    {name = "ratio", product = "ratioVisEInduction2TrueE", elements = ["trueVisEnergyInduction2", "trueEnergy"]},
+    {name = "ratio", product = "normalizedEndPointDistanceOnTruth", elements = ["recoTrueDiffEndpoint3d", "trueLength"]},
+    {name = "ratio", product = "normalizedEndPointDistanceOnReco", elements = ["recoTrueDiffEndpoint3d", "recoLength"]},
+    {name = "filter_on", on = "completeness", label = "Hit completeness", min = 0.4},
+    {name = "filter_on", on = "purity", label = "Hit purity", min = 0.4},
+]
+analysis_supplementaltext = "icaruscode_v10_06_00_06p03:feature/msotgia_add_mvicenzi_reco_stage1\nsbncode:feature/msotgia_hitTuning"
+
+# --------------------------------------------------------------------
+# =====================================================================
+# --------------------------------------------------------------------
+
+# [[analyses.Muons.datasets]]
+# name = "1eNp0pi0_noPulse"
+# label = "$\\mathrm{1e Np 0\\pi^0}$ tuning (ratio only)"
+# style = "1eNp0pi0"
+
+# [[analyses.Muons.datasets]]
+# name = "1eNpMpi0_noPulse"
+# label = "$\\mathrm{1e Np M\\pi^0}$ tuning (ratio only)"
+# style = "1eNpMpi0"
+
+# [[analyses.Muons.datasets]]
+# name = "1uNp_noPulse"
+# label = "$\\mathrm{1\\mu Np}$ tuning (ratio only)"
+# style = "1uNp"
+
+[[analyses.Muons.datasets]]
+name = "1eNp"
+label = "$\\mathrm{1e Np M\\pi^0}$ tuning (metric 4)"
+style = "1eNp"
+
+[[analyses.Muons.datasets]]
+name = "1uNp"
+label = "$\\mathrm{1\\mu Np}$ tuning (metric 4)"
+style = "1uNp"
+
+[[analyses.Muons.datasets]]
+name = "1eNp_dEdx_TrajOverride"
+label = "$\\mathrm{1e Np M\\pi^0}$ tuning (metric 4 + traj. override)"
+style = "1eNp_V4"
+
+[[analyses.Muons.datasets]]
+name = "1uNp_dEdx_TrajOverride"
+label = "$\\mathrm{1\\mu Np}$ tuning (metric 4 + traj. override)"
+style = "1uNp_V4"
+
+[[analyses.Muons.datasets]]
+name = "nominalParameters"
+label = "Default"
+style = "nominal"
+
+# [[analyses.Muons.datasets]]
+# name = "spineParameters"
+# label = "SPINE tuning\nLongMaxHits = 10"
+# style = "spine"
+
+# --------------------------------------------------------------------
+
+[[analyses.Protons.datasets]]
+name = "1eNp0pi0_noPulse"
+label = "$\\mathrm{1e Np 0\\pi^0}$ tuning (ratio only)"
+style = "1eNp0pi0"
+
+[[analyses.Protons.datasets]]
+name = "1eNpMpi0_noPulse"
+label = "$\\mathrm{1e Np M\\pi^0}$ tuning (ratio only)"
+style = "1eNpMpi0"
+
+[[analyses.Protons.datasets]]
+name = "1uNp_noPulse"
+label = "$\\mathrm{1\\mu Np}$ tuning (ratio only)"
+style = "1uNp"
+
+[[analyses.Protons.datasets]]
+name = "1eNp"
+label = "$\\mathrm{1e Np M\\pi^0}$ tuning (metric 4)"
+style = "1eNp_V4"
+
+[[analyses.Protons.datasets]]
+name = "1uNp"
+label = "$\\mathrm{1\\mu Np}$ tuning (metric 4)"
+style = "1uNp_V4"
+
+[[analyses.Protons.datasets]]
+name = "nominalParameters"
+label = "Default"
+style = "nominal"
+
+# [[analyses.Protons.datasets]]
+# name = "spineParameters"
+# label = "SPINE tuning\nLongMaxHits = 10"
+# style = "spine"
+
+
+# --------------------------------------------------------------------
+
+[[analyses.Pions.datasets]]
+name = "1eNp0pi0_noPulse"
+label = "$\\mathrm{1e Np 0\\pi^0}$ tuning (ratio only)"
+style = "1eNp0pi0"
+
+[[analyses.Pions.datasets]]
+name = "1eNpMpi0_noPulse"
+label = "$\\mathrm{1e Np M\\pi^0}$ tuning (ratio only)"
+style = "1eNpMpi0"
+
+[[analyses.Pions.datasets]]
+name = "1uNp_noPulse"
+label = "$\\mathrm{1\\mu Np}$ tuning (ratio only)"
+style = "1uNp"
+
+[[analyses.Pions.datasets]]
+name = "1eNp"
+label = "$\\mathrm{1e Np M\\pi^0}$ tuning (metric 4)"
+style = "1eNp_V4"
+
+[[analyses.Pions.datasets]]
+name = "1uNp"
+label = "$\\mathrm{1\\mu Np}$ tuning (metric 4)"
+style = "1uNp_V4"
+
+[[analyses.Pions.datasets]]
+name = "nominalParameters"
+label = "Default"
+style = "nominal"
+
+# [[analyses.Pions.datasets]]
+# name = "spineParameters"
+# label = "SPINE tuning\nLongMaxHits = 10"
+# style = "spine"
+
+# --------------------------------------------------------------------
+# =====================================================================
+# --------------------------------------------------------------------
+
+[[analyses.Muons.plots]]
+label = "Hit completeness"
+product = "completeness"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0.4, 2.5], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Hit purity"
+product = "purity"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0.4, 1.0], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Hit completeness (from PFP bestmatch)"
+product = "completenessBestmatch"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0.4, 2.5], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Hit purity (from PFP bestmatch)"
+product = "purityBestmatch"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0.4, 1.0], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Best-match energy completeness"
+product = "energyCompleteness"
+# yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0.0, 1.0], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "\"All matches\" energy completeness\n$(\\sum_\\mathrm{matched~pfp} E_\\mathrm{match}) / E_\\mathrm{dep}$"
+product = "energyCompletenessAllMatches"
+# yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Energy completeness"
+product = "energyCompletenessDefault"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Ratio reconstructed/true length $L_\\mathrm{reco}/L_\\mathrm{true}$"
+product = "ratioLength"
+# yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 2], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Best-match energy completeness $E_\\mathrm{bestmatch} / E_\\mathrm{vis}$"
+product = "energyCompletenessWithVisE"
+# yscale = "log"
+showmedian = ".1%"
+binning = {bins = 20, limits = [0, 1], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Pull reconstructed/true length $\\delta_L/L_\\mathrm{true}$"
+product = "pullLength"
+# yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [-2.0, 2.0], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "$\\Delta_\\mathrm{reco, true}$ track endpoint"
+product = "recoTrueDiffEndpoint3d"
+yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 350], flow = "sum", unit = "cm"}
+
+[[analyses.Muons.plots]]
+label = "$\\frac{\\Delta_\\mathrm{reco, true}}{L_\\mathrm{true}}$ track endpoint"
+product = "normalizedEndPointDistanceOnTruth"
+yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "$\\frac{\\Delta_\\mathrm{reco, true}}{L_\\mathrm{reco}}$ track endpoint"
+product = "normalizedEndPointDistanceOnReco"
+yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "$\\chi^2_\\mu$"
+product = "calo.muonChiSquare"
+yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 100], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "$\\chi^2_\\mathrm{p}$"
+product = "calo.protonChiSquare"
+yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 800], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "BDT Track classification score"
+product = "calo.trackScore"
+ylabel = "PFPs [#]"
+showmedian = ".2f"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "\"All matches\" energy completeness\n$(\\sum_\\mathrm{matched~pfp} E_\\mathrm{match}) / E_\\mathrm{vis}$"
+product = "energyCompletenessAllMatchesWithVisE"
+# yscale = "log"
+showmedian = ".1%"
+binning = {bins = 20, limits = [0, 1], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Match energy"
+product = "energyMatch"
+showmedian = ".1f"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Muons.plots]]
+label = "All matches energy"
+product = "energyAllMatches"
+showmedian = ".1f"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Muons.plots]]
+label = "True energy"
+product = "trueEnergy"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Muons.plots]]
+label = "True visible energy (collection plane)"
+product = "trueVisEnergyCollection"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Muons.plots]]
+label = "True visible energy (induction-1 plane)"
+product = "trueVisEnergyInduction1"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Muons.plots]]
+label = "True visible energy (induction-2 plane)"
+product = "trueVisEnergyInduction2"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Muons.plots]]
+label = "Number of PFP match'd with MC particle"
+product = "nMatches"
+binning = {bins = 7, limits = [-0.5, 6.5]}
+
+[[analyses.Muons.plots]]
+label = "Number of PFP best-match'd with MC particle"
+product = "nBestMatches"
+binning = {bins = 7, limits = [-0.5, 6.5]}
+
+[[analyses.Muons.plots]]
+label = "$E_\\mathrm{vis}/E_\\mathrm{true}$ (collection plane)"
+product = "ratioVisECollectionTrueE"
+binning = {bins = 25, limits = [0, 1], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "$E_\\mathrm{vis}/E_\\mathrm{true}$ (induction-1 plane)"
+product = "ratioVisEInduction1TrueE"
+binning = {bins = 25, limits = [0, 1], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "$E_\\mathrm{vis}/E_\\mathrm{true}$ (induction-2 plane)"
+product = "ratioVisEInduction2TrueE"
+binning = {bins = 25, limits = [0, 1], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Median $\\mathrm{d}E/\\mathrm{d}x_\\mathrm{Ind. 1}$"
+product = "calo.dEdxInduction1"
+binning =  {bins = 80, limits = [0, 10], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Median $\\mathrm{d}E/\\mathrm{d}x_\\mathrm{Ind. 2}$"
+product = "calo.dEdxInduction2"
+binning =  {bins = 80, limits = [0, 10], flow = "sum"}
+
+[[analyses.Muons.plots]]
+label = "Median $\\mathrm{d}E/\\mathrm{d}x_\\mathrm{Coll.}$"
+product = "calo.dEdxCollection"
+binning =  {bins = 80, limits = [0, 10], flow = "sum"}
+
+# --------------------------------------------------------------------
+
+[[analyses.Protons.plots]]
+label = "Hit completeness"
+product = "completeness"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "Hit purity"
+product = "purity"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0.4, 1.0], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "Hit completeness (from PFP bestmatch)"
+product = "completenessBestmatch"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "Hit purity (from PFP bestmatch)"
+product = "purityBestmatch"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0.4, 1.0], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "Best-match energy completeness"
+product = "energyCompleteness"
+# yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "\"All matches\" energy completeness\n$(\\sum_\\mathrm{matched~pfp} E_\\mathrm{match}) / E_\\mathrm{dep}$"
+product = "energyCompletenessAllMatches"
+# yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "Energy completeness"
+product = "energyCompletenessDefault"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "Ratio reconstructed/true length $L_\\mathrm{reco}/L_\\mathrm{true}$"
+product = "ratioLength"
+# yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 2], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "Best-match energy completeness $E_\\mathrm{bestmatch} / E_\\mathrm{vis}$"
+product = "energyCompletenessWithVisE"
+# yscale = "log"
+showmedian = ".1%"
+binning = {bins = 20, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "Pull reconstructed/true length $\\delta_L/L_\\mathrm{true}$"
+product = "pullLength"
+# yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [-2.0, 2.0], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "$\\Delta_\\mathrm{reco, true}$ track endpoint"
+product = "recoTrueDiffEndpoint3d"
+yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 350], flow = "sum", unit = "cm"}
+
+[[analyses.Protons.plots]]
+label = "$\\frac{\\Delta_\\mathrm{reco, true}}{L_\\mathrm{true}}$ track endpoint"
+product = "normalizedEndPointDistanceOnTruth"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "$\\frac{\\Delta_\\mathrm{reco, true}}{L_\\mathrm{reco}}$ track endpoint"
+product = "normalizedEndPointDistanceOnReco"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "$\\chi^2_\\mu$"
+product = "calo.muonChiSquare"
+yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 100], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "$\\chi^2_\\mathrm{p}$"
+product = "calo.protonChiSquare"
+yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 800], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "BDT Track classification score"
+product = "calo.trackScore"
+ylabel = "PFPs [#]"
+showmedian = ".2f"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "\"All matches\" energy completeness\n$(\\sum_\\mathrm{matched~pfp} E_\\mathrm{match}) / E_\\mathrm{vis}$"
+product = "energyCompletenessAllMatchesWithVisE"
+# yscale = "log"
+showmedian = ".1%"
+binning = {bins = 20, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "Match energy"
+product = "energyMatch"
+showmedian = ".1f"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Protons.plots]]
+label = "All matches energy"
+product = "energyAllMatches"
+showmedian = ".1f"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Protons.plots]]
+label = "True energy"
+product = "trueEnergy"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Protons.plots]]
+label = "True visible energy (collection plane)"
+product = "trueVisEnergyCollection"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Protons.plots]]
+label = "True visible energy (induction-1 plane)"
+product = "trueVisEnergyInduction1"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Protons.plots]]
+label = "True visible energy (induction-2 plane)"
+product = "trueVisEnergyInduction2"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Protons.plots]]
+label = "Number of PFP match'd with MC particle"
+product = "nMatches"
+binning = {bins = 7, limits = [-0.5, 6.5]}
+
+[[analyses.Protons.plots]]
+label = "Number of PFP best-match'd with MC particle"
+product = "nBestMatches"
+binning = {bins = 7, limits = [-0.5, 6.5]}
+
+[[analyses.Protons.plots]]
+label = "$E_\\mathrm{vis}/E_\\mathrm{true}$ (collection plane)"
+product = "ratioVisECollectionTrueE"
+binning = {bins = 25, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "$E_\\mathrm{vis}/E_\\mathrm{true}$ (induction-1 plane)"
+product = "ratioVisEInduction1TrueE"
+binning = {bins = 25, limits = [0, 1], flow = "sum"}
+
+[[analyses.Protons.plots]]
+label = "$E_\\mathrm{vis}/E_\\mathrm{true}$ (induction-2 plane)"
+product = "ratioVisEInduction2TrueE"
+binning = {bins = 25, limits = [0, 1], flow = "sum"}
+
+# --------------------------------------------------------------------
+
+[[analyses.Pions.plots]]
+label = "Hit completeness"
+product = "completeness"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "Hit purity"
+product = "purity"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "Hit completeness (from PFP bestmatch)"
+product = "completenessBestmatch"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "Hit purity (from PFP bestmatch)"
+product = "purityBestmatch"
+yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "Best-match energy completeness"
+product = "energyCompleteness"
+# yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "\"All matches\" energy completeness\n$(\\sum_\\mathrm{matched~pfp} E_\\mathrm{match}) / E_\\mathrm{dep}$"
+product = "energyCompletenessAllMatches"
+# yscale = "log"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "Energy completeness"
+product = "energyCompletenessDefault"
+showmedian = ".1%"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "Ratio reconstructed/true length $L_\\mathrm{reco}/L_\\mathrm{true}$"
+product = "ratioLength"
+# yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 2], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "Best-match energy completeness $E_\\mathrm{bestmatch} / E_\\mathrm{vis}$"
+product = "energyCompletenessWithVisE"
+# yscale = "log"
+showmedian = ".1%"
+binning = {bins = 20, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "Pull reconstructed/true length $\\delta_L/L_\\mathrm{true}$"
+product = "pullLength"
+# yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [-2.0, 2.0], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "$\\Delta_\\mathrm{reco, true}$ track endpoint"
+product = "recoTrueDiffEndpoint3d"
+yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 350], flow = "sum", unit = "cm"}
+
+[[analyses.Pions.plots]]
+label = "$\\frac{\\Delta_\\mathrm{reco, true}}{L_\\mathrm{true}}$ track endpoint"
+product = "normalizedEndPointDistanceOnTruth"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "$\\frac{\\Delta_\\mathrm{reco, true}}{L_\\mathrm{reco}}$ track endpoint"
+product = "normalizedEndPointDistanceOnReco"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "$\\chi^2_\\mu$"
+product = "calo.muonChiSquare"
+yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 100], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "$\\chi^2_\\mathrm{p}$"
+product = "calo.protonChiSquare"
+yscale = "log"
+ylabel = "PFPs [#]"
+binning = {bins = 40, limits = [0, 800], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "BDT Track classification score"
+product = "calo.trackScore"
+ylabel = "PFPs [#]"
+showmedian = ".2f"
+binning = {bins = 40, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "\"All matches\" energy completeness\n$(\\sum_\\mathrm{matched~pfp} E_\\mathrm{match}) / E_\\mathrm{vis}$"
+product = "energyCompletenessAllMatchesWithVisE"
+# yscale = "log"
+showmedian = ".1%"
+binning = {bins = 20, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "Match energy"
+product = "energyMatch"
+showmedian = ".1f"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Pions.plots]]
+label = "All matches energy"
+product = "energyAllMatches"
+showmedian = ".1f"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Pions.plots]]
+label = "True energy"
+product = "trueEnergy"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Pions.plots]]
+label = "True visible energy (collection plane)"
+product = "trueVisEnergyCollection"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Pions.plots]]
+label = "True visible energy (induction-1 plane)"
+product = "trueVisEnergyInduction1"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Pions.plots]]
+label = "True visible energy (induction-2 plane)"
+product = "trueVisEnergyInduction2"
+binning = {bins = 20, limits = [0.0, 2.5], flow = "sum", unit = "GeV"}
+
+[[analyses.Pions.plots]]
+label = "Number of PFP match'd with MC particle"
+product = "nMatches"
+binning = {bins = 7, limits = [-0.5, 6.5]}
+
+[[analyses.Pions.plots]]
+label = "Number of PFP best-match'd with MC particle"
+product = "nBestMatches"
+binning = {bins = 7, limits = [-0.5, 6.5]}
+
+[[analyses.Pions.plots]]
+label = "$E_\\mathrm{vis}/E_\\mathrm{true}$ (collection plane)"
+product = "ratioVisECollectionTrueE"
+binning = {bins = 25, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "$E_\\mathrm{vis}/E_\\mathrm{true}$ (induction-1 plane)"
+product = "ratioVisEInduction1TrueE"
+binning = {bins = 25, limits = [0, 1], flow = "sum"}
+
+[[analyses.Pions.plots]]
+label = "$E_\\mathrm{vis}/E_\\mathrm{true}$ (induction-2 plane)"
+product = "ratioVisEInduction2TrueE"
+binning = {bins = 25, limits = [0, 1], flow = "sum"}
+
+# --------------------------------------------------------------------
+# =====================================================================
+# --------------------------------------------------------------------
+
+# STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES
+# S STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYL
+# ES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STY
+# LES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES ST
+# YLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES S
+# TYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES 
+# STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES
+
+# --------------------------------------------------------------------
+# =====================================================================
+# --------------------------------------------------------------------
+
+# Possible choices 
+# ['fill', 'step', 'errorbar', 'band', 'bar', 'barstep']
+
+# this overwrites the default style if needed
+[styles.nominal]
+histtype = "step"
+yerr = false
+color = "k"
+# linewidth = 1
+
+[styles.spine]
+histtype = "errorbar"
+# yerr = false
+color = "gray"
+# alpha = 0.5
+# linestyle = ":"
+# linewidth = 3
+
+[styles.1uNp]
+histtype = "step"
+color = "tab:blue"
+yerr = false
+# linestyle = ""
+# linewidth = 5
+
+[styles.1eNp]
+histtype = "step"
+color = "tab:orange"
+linestyle = "--"
+yerr = false
+# linewidth = 9
+
+[styles.1uNp_V4]
+histtype = "step"
+color = "darkblue"
+yerr = false
+linewidth = 2
+# linestyle = ""
+# linewidth = 5
+
+[styles.1eNp_V4]
+histtype = "step"
+color = "red"
+linestyle = ":"
+yerr = false
+linewidth = 2
+# linewidth = 7
