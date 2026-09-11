@@ -4,7 +4,7 @@ project = "hit_finder_tuning_validation_V4_2DPlots_TrajOverrideFix"
 project_name = "ICARUS BNB $\\nu_\\mu$ + overlay" # toadd
 project_label = "Work in progress"
 file = "/exp/icarus/app/users/msotgia/analysis/twoDRecoStudies/trackValidations/outputs/hit_finder_validation_june18th_writer.root"
-outdir = "/exp/icarus/app/users/msotgia/analysis/twoDRecoStudies/hitTuning/plots/validationPlots/V4/TrajOverrideFix/2DPlots"
+outdir = "/exp/icarus/app/users/msotgia/analysis/twoDRecoStudies/hitTuning/plots/validationPlots/V4.1/TrajOverrideFix/2DPlots"
 fontsize = 18
 labelfontsize = 26
 dataset_path = '{analysis}/D{dataset}/{dataset}'
@@ -76,35 +76,29 @@ analysis_supplementaltext = "icaruscode_v10_06_00_06p03:feature/msotgia_add_mvic
 # --------------------------------------------------------------------
 # =====================================================================
 # --------------------------------------------------------------------
+[[analyses.Muons.datasets]]
+name = "release_no_pt"
+label = "New tuning +\nLongMaxHits=1"
+style = "1eNp"
 
 [[analyses.Muons.datasets]]
-name = "1eNp0pi0_noPulse"
-label = "$\\mathrm{1e Np 0\\pi^0}$ tuning (ratio only)"
-style = "1eNp0pi0"
-
-[[analyses.Muons.datasets]]
-name = "1eNpMpi0_noPulse"
-label = "$\\mathrm{1e Np M\\pi^0}$ tuning (ratio only)"
-style = "1eNpMpi0"
-
-[[analyses.Muons.datasets]]
-name = "1uNp_noPulse"
-label = "$\\mathrm{1\\mu Np}$ tuning (ratio only)"
-style = "1uNp"
-
-[[analyses.Muons.datasets]]
-name = "1eNp"
-label = "$\\mathrm{1e Np M\\pi^0}$ tuning (metric 4)"
+name = "1eNp_dEdx_TrajOverride"
+label = "New tuning"
 style = "1eNp_V4"
 
-[[analyses.Muons.datasets]]
-name = "1uNp"
-label = "$\\mathrm{1\\mu Np}$ tuning (metric 4)"
-style = "1uNp_V4"
+# [[analyses.Muons.datasets]]
+# name = "1uNp_dEdx_TrajOverride"
+# label = "$\\mathrm{1\\mu Np}$ tuning (metric 4 + traj. override)"
+# style = "1uNp_V4"
+
+# [[analyses.Muons.datasets]]
+# name = "1uNp_noPulse"
+# label = "$\\mathrm{1\\mu Np}$ tuning (ratio only)"
+# style = "1uNp"
 
 [[analyses.Muons.datasets]]
 name = "nominalParameters"
-label = "Default"
+label = "Old default"
 style = "nominal"
 
 # [[analyses.Muons.datasets]]
