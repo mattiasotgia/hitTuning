@@ -15,7 +15,6 @@ from typing import Literal, List, Dict, Any
 import pandas as pd
 import numpy as np
 import click
-from tqdm import tqdm
 
 # ROOT/LArSoft specifics
 import ROOT
@@ -483,6 +482,14 @@ def build_result_specs():
         ResultSpec('plane1Chi2NDF'),
         ResultSpec('plane2Chi2NDF'),
 
+        ResultSpec('plane0NOfHits', 'INTEGER'),
+        ResultSpec('plane1NOfHits', 'INTEGER'),
+        ResultSpec('plane2NOfHits', 'INTEGER'),
+
+        ResultSpec('plane0HitMedianRms'),
+        ResultSpec('plane1HitMedianRms'),
+        ResultSpec('plane2HitMedianRms'),
+
         ResultSpec('protons', 'INTEGER'),
         ResultSpec('chargedPions', 'INTEGER'),
         ResultSpec('muons', 'INTEGER'),
@@ -647,7 +654,7 @@ def run_grid(template, fcl_file, run_number, input_file, output_file, macro_path
 
         except RuntimeError as Re:
             print(f'Received an error from lar command: {Re}')
-            print(f'Skipping this point for these events ')
+            print(f'Skipping this point for these events')
             db.rollback()  
             continue
 
@@ -669,6 +676,8 @@ def run_grid(template, fcl_file, run_number, input_file, output_file, macro_path
 def merge_dbs(input_dir, output_db, reduce, recursive, no_aggregate):
     path_pattern = os.path.join(input_dir, '**', '*.db') if recursive else os.path.join(input_dir, '*.db')
     db_files = glob.glob(path_pattern, recursive=recursive)
+
+    from tqdm import tqdm
     
     if not db_files:
         print('No databases found.'); return
@@ -677,8 +686,12 @@ def merge_dbs(input_dir, output_db, reduce, recursive, no_aggregate):
     df_list = []
     for f in tqdm(db_files, desc='Loading Databases', unit='db'):
         with sqlite3.connect(f) as conn:
-            df_list.append(pd.read_sql('SELECT * FROM runs', conn))
-    
+            try:
+                df_list.append(pd.read_sql('SELECT * FROM runs', conn))
+            except (sqlite3.OperationalError, pd.errors.DatabaseError) as e:
+                print(f'Error reading {f}: {e}')
+                continue
+
     full_df = pd.concat(df_list, ignore_index=True)
     print(f'Total rows loaded from disk: {len(full_df)}')
     print(full_df.describe())
@@ -694,16 +707,42 @@ def merge_dbs(input_dir, output_db, reduce, recursive, no_aggregate):
             print(f'Filter [{flt}]: {pre_filter} -> {len(full_df)} rows remaining')
 
         print(f'Merged shape after filtering {full_df.shape}')
-        
-        # 2. Aggregation
-        if not no_aggregate:
-            agg_map = {col: method for method, cols in conf.get('aggregation', {}).items() for col in cols if col in full_df.columns}
-            final_df = full_df.groupby('jobNum').agg(agg_map).reset_index()
 
-        # 3. Post-Agg Ratios
-        for name, parts in conf.get('ratios', {}).items():
-            if all(p in final_df.columns for p in parts):
-                final_df[name] = final_df[parts[0]] / final_df[parts[1]].replace(0, np.nan)
+        for col, formula in conf.get('pre_transforms', {}).items():
+            try:
+                full_df[col] = full_df.eval(formula)
+                print(f'Pre-transform [{col} = {formula}]: ok')
+            except Exception as e:
+                print(f'Pre-transform [{col} = {formula}]: failed — {e}')
+
+        # 2b. Aggregation (new columns are picked up automatically)
+        if not no_aggregate:
+            agg_map = {
+                col: method
+                for method, cols in conf.get('aggregation', {}).items()
+                for col in cols
+                if col in full_df.columns
+            }
+            final_df = full_df.groupby('jobNum').agg(agg_map).reset_index()
+        else:
+            final_df = full_df
+
+        # 3. Post-aggregation transforms (same pattern, on final_df)
+        for col, formula in conf.get('post_transforms', {}).items():
+            try:
+                final_df[col] = final_df.eval(formula)
+            except Exception as e:
+                print(f'Post-transform [{col} = {formula}]: failed — {e}')
+        
+        # # 2. Aggregation
+        # if not no_aggregate:
+        #     agg_map = {col: method for method, cols in conf.get('aggregation', {}).items() for col in cols if col in full_df.columns}
+        #     final_df = full_df.groupby('jobNum').agg(agg_map).reset_index()
+
+        # # 3. Post-Agg Ratios
+        # for name, parts in conf.get('ratios', {}).items():
+        #     if all(p in final_df.columns for p in parts):
+        #         final_df[name] = final_df[parts[0]] / final_df[parts[1]].replace(0, np.nan)
     else:
         final_df = full_df
 

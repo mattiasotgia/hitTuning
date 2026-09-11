@@ -1,0 +1,238 @@
+
+[global]
+project = "hit_finder_tuning_validation_post_reco_fixed_low_mem_only_2d_hitWidth"
+project_name = "ICARUS BNB $\\nu_\\mu$ + overlay" # toadd
+project_label = "$\\mathrm{1\\mu N p}$ tuning"
+file = "/exp/icarus/app/users/msotgia/analysis/twoDRecoStudies/trackValidations/outputs/hit_finder_validation_june18th_writer.root"
+outdir = "/exp/icarus/app/users/msotgia/analysis/twoDRecoStudies/hitTuning/plots/validationPlots/V4/2d/hitWidth"
+fontsize = 18
+labelfontsize = 26
+# file_dpi = 50
+dataset_path = '{analysis}/D{dataset}/{dataset}'
+
+# --------------------------------------------------------------------
+# =====================================================================
+# --------------------------------------------------------------------
+
+[analyses.Muons]
+merge_on = "Evt"
+# filter = [
+#     {name = "filter_on", on = "trueEnergy", label = "True energy:GeV", min = 1.0}
+# ]
+filter = [
+    {name = "ratio", product = "energyCompletenessWithVisE", elements = ["energyMatch", "trueVisEnergyCollection"]},
+    {name = "ratio", product = "energyCompletenessAllMatchesWithVisE", elements = ["energyAllMatches", "trueVisEnergyCollection"]},
+    {name = "ratio", product = "ratioVisECollectionTrueE", elements = ["trueVisEnergyCollection", "trueEnergy"]},
+    {name = "ratio", product = "ratioVisEInduction1TrueE", elements = ["trueVisEnergyInduction1", "trueEnergy"]},
+    {name = "ratio", product = "ratioVisEInduction2TrueE", elements = ["trueVisEnergyInduction2", "trueEnergy"]},
+    {name = "ratio", product = "normalizedEndPointDistanceOnTruth", elements = ["recoTrueDiffEndpoint3d", "trueLength"]},
+    {name = "ratio", product = "normalizedEndPointDistanceOnReco", elements = ["recoTrueDiffEndpoint3d", "recoLength"]},
+    {name = "filter_on", on = "completeness", label = "Hit completeness", min = 0.4},
+    {name = "filter_on", on = "purity", label = "Hit purity", min = 0.4},
+    {name = "ratio", product = "test", elements = ["completeness", "energyCompleteness"]},
+]
+analysis_supplementaltext = "icaruscode_v10_06_00_06p03:feature/msotgia_add_mvicenzi_reco_stage1\nsbncode:feature/msotgia_hitTuning"
+
+# --------------------------------------------------------------------
+# =====================================================================
+# --------------------------------------------------------------------
+
+# [[analyses.Muons.datasets]]
+# name = "2DHits1uNp_noPulse"
+# label = ""
+# style = "default"
+
+[[analyses.Muons.datasets]]
+name = "1eNp"
+label = "$\\mathrm{1e Np M\\pi^0}$ tuning"
+style = "1eNp_V4"
+
+[[analyses.Muons.datasets]]
+name = "1uNp"
+label = "$\\mathrm{1\\mu Np}$ tuning"
+style = "1uNp_V4"
+
+# --------------------------------------------------------------------
+# =====================================================================
+# --------------------------------------------------------------------
+
+[[analyses.Muons.plots]]
+label = ["Mean hit width", "Hit completeness"]
+product = ["meanHitWidth", "completeness"]
+binning = [
+    {bins = 80, limits = [0, 10], flow = "sum"},
+    {bins = 40, limits = [0, 1], flow = "sum"}
+]
+profile = true
+profile_band = true
+
+[[analyses.Muons.plots]]
+label = ["Min. hit width", "Hit completeness"]
+product = ["minHitWidth", "completeness"]
+binning = [
+    {bins = 80, limits = [0, 10], flow = "sum"},
+    {bins = 40, limits = [0, 1], flow = "sum"}
+]
+profile = true
+profile_band = true
+
+[[analyses.Muons.plots]]
+label = ["Max. hit width", "Hit completeness"]
+product = ["maxHitWidth", "completeness"]
+binning = [
+    {bins = 80, limits = [0, 100], flow = "sum"},
+    {bins = 40, limits = [0, 1], flow = "sum"}
+]
+profile = true
+profile_band = true
+
+[[analyses.Muons.plots]]
+label = ["Mean hit width", "Hit purity"]
+product = ["meanHitWidth", "purity"]
+binning = [
+    {bins = 80, limits = [0, 10], flow = "sum"},
+    {bins = 40, limits = [0, 1], flow = "sum"}
+]
+profile = true
+profile_band = true
+
+[[analyses.Muons.plots]]
+label = ["Mean hit width", "Energy completeness"]
+product = ["meanHitWidth", "energyCompletenessAllMatches"]
+binning = [
+    {bins = 80, limits = [0, 10], flow = "sum"},
+    {bins = 40, limits = [0, 1], flow = "sum"}
+]
+profile = true
+profile_band = true
+
+[[analyses.Muons.plots]]
+label = ["Median $\\mathrm{d}E/\\mathrm{d}x_\\mathrm{Ind. 1}$", "Hit completeness"]
+product = ["calo.dEdxInduction1", "completeness"]
+binning = [
+    {bins = 80, limits = [0, 10], flow = "sum"},
+    {bins = 40, limits = [0, 2], flow = "sum"}
+]
+profile = true
+profile_band = true
+
+[[analyses.Muons.plots]]
+label = ["Median $\\mathrm{d}E/\\mathrm{d}x_\\mathrm{Ind. 2}$", "Hit completeness"]
+product = ["calo.dEdxInduction2", "completeness"]
+binning = [
+    {bins = 80, limits = [0, 10], flow = "sum"},
+    {bins = 40, limits = [0, 2], flow = "sum"}
+]
+profile = true
+profile_band = true
+
+[[analyses.Muons.plots]]
+label = ["Median $\\mathrm{d}E/\\mathrm{d}x_\\mathrm{Coll.}$", "Hit completeness"]
+product = ["calo.dEdxCollection", "completeness"]
+binning = [
+    {bins = 80, limits = [0, 10], flow = "sum"},
+    {bins = 40, limits = [0, 2], flow = "sum"}
+]
+profile = true
+profile_band = true
+
+[[analyses.Muons.plots]]
+label = ["Median $\\mathrm{d}E/\\mathrm{d}x_\\mathrm{Ind. 1}$", "Hit width"]
+product = ["calo.dEdxInduction1", "meanHitWidth"]
+binning = [
+    {bins = 80, limits = [0, 10], flow = "sum"},
+    {bins = 80, limits = [0, 10], flow = "sum"}
+]
+profile = true
+profile_band = true
+
+[[analyses.Muons.plots]]
+label = ["Median $\\mathrm{d}E/\\mathrm{d}x_\\mathrm{Ind. 2}$", "Hit width"]
+product = ["calo.dEdxInduction2", "meanHitWidth"]
+binning = [
+    {bins = 80, limits = [0, 10], flow = "sum"},
+    {bins = 80, limits = [0, 10], flow = "sum"}
+]
+profile = true
+profile_band = true
+
+[[analyses.Muons.plots]]
+label = ["Median $\\mathrm{d}E/\\mathrm{d}x_\\mathrm{Coll.}$", "Hit width"]
+product = ["calo.dEdxCollection", "meanHitWidth"]
+binning = [
+    {bins = 80, limits = [0, 10], flow = "sum"},
+    {bins = 80, limits = [0, 10], flow = "sum"}
+]
+profile = true
+profile_band = true
+
+# --------------------------------------------------------------------
+# =====================================================================
+# --------------------------------------------------------------------
+
+# STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES
+# S STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYL
+# ES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STY
+# LES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES ST
+# YLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES S
+# TYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES 
+# STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES STYLES
+
+# --------------------------------------------------------------------
+# =====================================================================
+# --------------------------------------------------------------------
+
+# Possible choices 
+# ['fill', 'step', 'errorbar', 'band', 'bar', 'barstep']
+
+# this overwrites the default style if needed
+[styles.default]
+histtype = "errorbar"
+yerr = false
+color = "k"
+# linewidth = 1
+
+[styles.spine]
+histtype = "errorbar"
+# yerr = false
+color = "gray"
+# alpha = 0.5
+# linestyle = ":"
+# linewidth = 3
+
+[styles.1uNp]
+histtype = "step"
+color = "tab:blue"
+yerr = false
+# linestyle = ""
+# linewidth = 5
+
+[styles.1eNpMpi0]
+histtype = "step"
+color = "tab:green"
+linestyle = ":"
+yerr = false
+# linewidth = 7
+
+[styles.1eNp0pi0]
+histtype = "step"
+color = "tab:orange"
+linestyle = "--"
+yerr = false
+# linewidth = 9
+
+[styles.1uNp_V4]
+histtype = "step"
+color = "darkblue"
+yerr = false
+linewidth = 2
+# linestyle = ""
+# linewidth = 5
+
+[styles.1eNp_V4]
+histtype = "step"
+color = "red"
+linestyle = ":"
+yerr = false
+linewidth = 2
+# linewidth = 7

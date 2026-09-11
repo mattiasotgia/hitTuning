@@ -348,6 +348,12 @@ std::vector<std::vector<double>> hitScorer(std::string file, std::string writerN
             median<double>(record.p0.hitFit, -1.), 
             median<double>(record.p1.hitFit, -1.), 
             median<double>(record.p2.hitFit, -1.), 
+            static_cast<double>(record.p0.numberOfHits), 
+            static_cast<double>(record.p1.numberOfHits), 
+            static_cast<double>(record.p2.numberOfHits), 
+            median<double>(record.p0.hitRms, -1.), 
+            median<double>(record.p1.hitRms, -1.), 
+            median<double>(record.p2.hitRms, -1.), 
             record.protons, record.chargedPions, record.muons, 
             record.electrons, record.neutralPions, record.gammas
         });
